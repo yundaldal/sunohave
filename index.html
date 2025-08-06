@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>뮤직뱅크 - AI 가사 생성기</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 뮤직뱅크</h1>
+            <p class="subtitle">AI가 당신의 이야기를 노래로 만들어드립니다</p>
+        </header>
+
+        <main>
+            <!-- API 키 설정 섹션 -->
+            <section class="api-section">
+                <h2>🔑 API 설정</h2>
+                <div class="api-form">
+                    <input type="password" id="apiKeyInput" placeholder="Gemini API 키를 입력하세요">
+                    <button id="saveApiBtn">저장</button>
+                </div>
+                <p class="api-note">API 키는 안전하게 로컬에 저장됩니다</p>
+            </section>
+
+            <!-- 가사 생성 섹션 -->
+            <section class="lyrics-section">
+                <h2>✍️ 가사 생성하기</h2>
+                <div class="input-form">
+                    <div class="input-group">
+                        <label for="topicInput">주제나 내용</label>
+                        <textarea id="topicInput" placeholder="노래로 만들고 싶은 주제나 이야기를 자세히 입력해주세요...&#10;예시:&#10;- 사랑에 대한 이야기&#10;- 일상의 소소한 행복&#10;- 꿈과 희망에 대한 메시지&#10;- 특정 감정이나 경험" rows="6"></textarea>
+                    </div>
+                    
+                    <div class="style-options">
+                        <div class="input-group">
+                            <label for="genreSelect">음악 장르</label>
+                            <select id="genreSelect">
+                                <option value="">자동 선택</option>
+                                <option value="pop">팝</option>
+                                <option value="rock">락</option>
+                                <option value="ballad">발라드</option>
+                                <option value="hiphop">힙합</option>
+                                <option value="electronic">일렉트로닉</option>
+                                <option value="jazz">재즈</option>
+                                <option value="folk">포크</option>
+                                <option value="country">컨트리</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="moodSelect">분위기</label>
+                            <select id="moodSelect">
+                                <option value="">자동 선택</option>
+                                <option value="happy">행복한</option>
+                                <option value="sad">슬픈</option>
+                                <option value="energetic">활기찬</option>
+                                <option value="calm">차분한</option>
+                                <option value="romantic">로맨틱한</option>
+                                <option value="melancholic">우울한</option>
+                                <option value="upbeat">경쾌한</option>
+                                <option value="dramatic">드라마틱한</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button id="generateBtn" class="generate-btn">
+                        <span class="btn-text">🎵 가사 생성하기</span>
+                        <span class="loading-text hidden">생성 중...</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 결과 섹션 -->
+            <section class="result-section hidden" id="resultSection">
+                <h2>🎼 생성된 가사</h2>
+                <div class="result-container">
+                    <div class="result-header">
+                        <h3>SUNO AI용 가사 & 스타일</h3>
+                        <button id="copyBtn" class="copy-btn">📋 복사하기</button>
+                    </div>
+                    
+                    <div class="result-content">
+                        <div class="lyrics-output" id="lyricsOutput">
+                            <!-- 생성된 가사가 여기에 표시됩니다 -->
+                        </div>
+                        
+                        <div class="style-output" id="styleOutput">
+                            <!-- 추천 스타일이 여기에 표시됩니다 -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 히스토리 섹션 -->
+            <section class="history-section">
+                <h2>📚 생성 히스토리</h2>
+                <div class="history-list" id="historyList">
+                    <!-- 생성 히스토리가 여기에 표시됩니다 -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
